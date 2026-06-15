@@ -61,32 +61,15 @@ cd gps-speed-dashboard
 pip install -r requirements.txt
 ```
 
-### 3. Create your Telegram Bot
 
-| Step | Action |
-|------|--------|
-| 1 | Open Telegram → search **@BotFather** |
-| 2 | Send `/newbot` |
-| 3 | Enter a name e.g. `Speed Tracker` |
-| 4 | Enter a username ending in `bot` e.g. `myspeedtracker_bot` |
-| 5 | Copy the token BotFather gives you |
 
-### 4. Get your Chat ID
-
-| Step | Action |
-|------|--------|
-| 1 | Open Telegram → search **@userinfobot** |
-| 2 | Press **Start** |
-| 3 | Copy the number next to `Id:` |
-| 4 | Also open **your own bot** and press **Start** |
-
-### 5. Configure server.py
+### 3. Configure server.py
 
 Open `server.py` and fill in lines 22–23:
 
 
 
-### 6. Run the server
+### 4. Run the server
 
 ```bash
 python server.py
@@ -101,7 +84,7 @@ python server.py
 ╚══════════════════════════════════════════╝
 ```
 
-### 7. Open the dashboard
+### 5. Open the dashboard
 
 Navigate to **http://localhost:5000** in your browser and **allow location permission**.
 
