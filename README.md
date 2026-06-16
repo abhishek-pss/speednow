@@ -1,14 +1,17 @@
 <div align="center">
 
-# 🚗 GPS Speed Dashboard
+# 🚗 SpeedNow
 
-**A real-time car instrument cluster in your browser — with live Telegram location tracking**
+### Real-time GPS Speed Dashboard with Live Telegram Tracking
 
 ![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-3.1.1-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Telegram](https://img.shields.io/badge/Telegram-Bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
+![Issues](https://img.shields.io/github/issues/abhishek-pss/speednow?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+
+A browser-based GPS speedometer that turns your phone into a real-time vehicle dashboard with Telegram location tracking.
 
 </div>
 
@@ -16,91 +19,118 @@
 
 ## 📸 Preview
 
-> A dark instrument cluster dashboard with three gauges — speedometer (centre), tachometer (left), and fuel gauge (right) — styled exactly like a real car dashboard, driven by your device's live GPS.
+SpeedNow transforms your phone into a modern digital vehicle dashboard using live GPS data.
+
+### Features Included
+
+- 🚗 Real-time Speedometer
+- 🔄 Tachometer (RPM Gauge)
+- ⛽ Fuel Gauge
+- 📟 LCD Information Display
+- ⚠️ Warning Indicators
+- 📡 GPS Tracking
+- 📩 Telegram Updates
+- 🗺️ Google Maps Links
 
 ---
 
 ## ✨ Features
 
-- 🎯 **Live GPS Speed** — reads real speed from your device GPS (m/s → km/h)
-- 🧭 **Animated Needle** — smooth speedometer needle from 0 to 240 km/h
-- 🔄 **Tachometer** — RPM gauge that follows your speed automatically
-- ⛽ **Fuel Gauge** — animated fuel level display
-- 📟 **LCD Panel** — shows ODO counter, outside temperature, gear position
-- ⚠️ **Warning Lights** — Engine, Oil, Battery, TPMS icons
-- 📡 **Telegram Bot** — sends your live location + speed every **5 minutes**
-- 🗺️ **Google Maps Link** — every Telegram message includes a tap-to-open map link
-- 💚 **Status Indicators** — GPS lock dot and Telegram send dot with live countdown
+- 🎯 Live GPS speed tracking
+- 🚗 Animated speedometer (0–240 km/h)
+- 🔄 Dynamic RPM simulation
+- ⛽ Fuel level gauge
+- 📟 LCD dashboard display
+- ⚠️ Engine, oil, battery and TPMS indicators
+- 📡 Telegram location updates
+- 🗺️ Direct Google Maps links
+- 📱 Mobile-friendly design
+- 🌙 Modern dark dashboard theme
 
 ---
 
 ## 🗂️ Project Structure
 
-```
-gps-speed-dashboard/
-├── server.py           # Flask backend — serves dashboard & relays to Telegram
-├── index.html          # Dashboard UI — instrument cluster (HTML/CSS/Canvas)
-├── requirements.txt    # Python dependencies
-└── README.md           # This file
+```text
+speednow/
+├── server.py
+├── index.html
+├── requirements.txt
+└── README.md
 ```
 
 ---
 
-## ⚙️ Setup & Installation
+## 🚀 Installation
 
-### 1. Clone the repository
+### 1. Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/gps-speed-dashboard.git
-cd gps-speed-dashboard
+git clone https://github.com/abhishek-pss/speednow.git
+cd speednow
 ```
 
-### 2. Install Python dependencies
+### 2. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
+### 3. Configure Telegram
 
+Open `server.py` and update:
 
-### 3. Configure server.py
+```python
+BOT_TOKEN = "YOUR_BOT_TOKEN"
+CHAT_ID = "YOUR_CHAT_ID"
+```
 
-Open `server.py` and fill in lines 22–23:
-
-
-
-### 4. Run the server
+### 4. Run Server
 
 ```bash
 python server.py
 ```
 
-```
+Expected output:
+
+```text
 ╔══════════════════════════════════════════╗
-║      GPS Speed Tracker  —  Backend       ║
+║         SpeedNow Backend Running         ║
 ╠══════════════════════════════════════════╣
-║  Dashboard : http://localhost:5000        ║
-║  Health    : http://localhost:5000/health ║
+║ Dashboard : http://localhost:5000        ║
+║ Health    : http://localhost:5000/health ║
 ╚══════════════════════════════════════════╝
 ```
 
-### 5. Open the dashboard
+---
 
-Navigate to **http://localhost:5000** in your browser and **allow location permission**.
+## 🌐 Usage
 
-> ✅ **Best experience:** Use **Chrome on Android** for real GPS speed outdoors.
+Open:
+
+```text
+http://localhost:5000
+```
+
+Allow location permission when prompted.
+
+### Best Experience
+
+- Chrome on Android
+- Outdoor GPS signal
+- High Accuracy Location enabled
 
 ---
 
 ## 📡 API Endpoints
 
 | Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/` | `GET` | Serves the dashboard HTML |
-| `/update` | `POST` | Receives GPS data from browser, relays to Telegram |
-| `/health` | `GET` | Server status + Telegram config check |
+|-----------|----------|-------------|
+| `/` | GET | Dashboard UI |
+| `/update` | POST | GPS updates |
+| `/health` | GET | Health status |
 
-### `/update` Request Body
+### Example GPS Update
 
 ```json
 {
@@ -112,146 +142,174 @@ Navigate to **http://localhost:5000** in your browser and **allow location permi
 }
 ```
 
-### `/health` Response
+### Example Health Response
 
 ```json
 {
   "ok": true,
   "telegram_configured": true,
-  "total_updates": 42,
-  "last_telegram": "2026-06-15T10:30:00"
+  "total_updates": 42
 }
 ```
 
 ---
 
-## 📩 Telegram Message Format
+## 📩 Telegram Notifications
 
-Every 5 minutes you receive:
+Example notification:
 
-```
+```text
 🚗 Live Location Update
 ━━━━━━━━━━━━━━━━━━━━
-📍 Coordinates:  9.96694, 76.24033
-🚗 Speed:        58.3 km/h  (Normal road)
-🎯 Accuracy:     ±8 m
-🕐 Time:         2026-06-15 10:30:00
+
+📍 Coordinates: 9.96694, 76.24033
+🚗 Speed: 58.3 km/h
+🎯 Accuracy: ±8 m
+🕐 Time: 2026-06-15 10:30:00
+
 ━━━━━━━━━━━━━━━━━━━━
+
 🗺 Open in Google Maps
 ```
 
-Plus a **separate map pin** you can tap to open navigation.
+---
 
-### Speed descriptions
+## 🚦 Speed Categories
 
-| Speed | Icon | Label |
-|-------|------|-------|
-| < 5 km/h | 🅿️ | Stationary |
-| 5 – 60 km/h | 🐢 | City driving |
-| 60 – 110 km/h | 🚗 | Normal road |
-| 110 – 140 km/h | 🛣️ | Motorway |
-| > 140 km/h | ⚡ | High speed! |
+| Speed | Status |
+|---------|---------|
+| < 5 km/h | 🅿️ Stationary |
+| 5 – 60 km/h | 🐢 City Driving |
+| 60 – 110 km/h | 🚗 Normal Road |
+| 110 – 140 km/h | 🛣️ Highway |
+| > 140 km/h | ⚡ High Speed |
 
 ---
 
 ## 🖥️ Dashboard Layout
 
-```
-┌─────────────────────────────────────────────────┐
-│  ┌──────────┐   ┌──────────────┐   ┌──────────┐ │
-│  │   TACHO  │   │ SPEEDOMETER  │   │   FUEL   │ │
-│  │  0–8 rpm │   │  0–240 km/h  │   │   E – F  │ │
-│  │          │   │              │   │          │ │
-│  │ ⚙ 🛢 🔋  │   │  ┌────────┐  │   │    ⛽    │ │
-│  └──────────┘   │  │  LCD   │  │   └──────────┘ │
-│                 │  │ODO 499 │  │                 │
-│                 │  └────────┘  │                 │
-│                 └──────────────┘                 │
-│  ● GPS    ● Telegram    9.96694, 76.24033        │
-└─────────────────────────────────────────────────┘
+```text
+┌─────────────────────────────────────────┐
+│ TACHO      SPEEDOMETER      FUEL         │
+│ RPM        0–240 km/h       E – F        │
+│                                         │
+│           LCD DISPLAY                   │
+│         ODO • TEMP • GEAR               │
+│                                         │
+│ GPS ●      TELEGRAM ●                   │
+└─────────────────────────────────────────┘
 ```
 
 ---
 
 ## 🔧 Troubleshooting
 
-<details>
-<summary><b>Speed stays at 0</b></summary>
+### Speed Shows 0 km/h
 
-GPS speed (`p.coords.speed`) requires **actual movement outdoors**.
-It does not work indoors or on desktop PCs.
-Use a **phone browser** (Chrome on Android works best).
+GPS speed requires actual movement.
 
-</details>
+- Test outdoors
+- Enable GPS
+- Use a smartphone
+- Allow location access
 
-<details>
-<summary><b>Location permission denied</b></summary>
+### Location Permission Denied
 
-Click the **lock icon** in your browser address bar
-→ Site settings → Location → **Allow**
+Allow location permission in browser settings.
 
-</details>
+### Telegram Not Sending
 
-<details>
-<summary><b>Telegram not sending</b></summary>
+Check:
 
-1. Check `BOT_TOKEN` and `CHAT_ID` are correct in `server.py`
-2. Make sure you pressed **Start** on your bot in Telegram
-3. Visit `http://localhost:5000/health` and check `telegram_configured: true`
-4. Check the terminal window for error messages
+1. BOT_TOKEN is correct
+2. CHAT_ID is correct
+3. Bot has been started
+4. `/health` endpoint reports success
 
-</details>
+### Cannot Connect to Server
 
-<details>
-<summary><b>Cannot reach server / CORS error</b></summary>
+Use:
 
-Make sure you open the dashboard via **http://localhost:5000**
-and NOT by double-clicking `index.html` directly (which would be a `file://` URL).
-
-</details>
-
-<details>
-<summary><b>pip install fails</b></summary>
-
-Try:
-```bash
-pip install -r requirements.txt --break-system-packages
-# or
-python -m pip install -r requirements.txt
+```text
+http://localhost:5000
 ```
 
-</details>
+Do not open `index.html` directly.
+
+### Dependency Errors
+
+Try:
+
+```bash
+python -m pip install -r requirements.txt
+```
 
 ---
 
 ## 💡 Tips
 
-- 📱 **Use Chrome on Android** outdoors for the most accurate GPS speed
-- 🔋 Keep the screen on while driving so GPS stays active
-- 🌐 Run the server on a **Raspberry Pi** on your home network and connect from your phone
-- 👥 Use a **group Chat ID** (negative number) to share location with multiple people
-- 🔒 For public deployment, add authentication and use HTTPS
+- Use Android Chrome for best GPS accuracy
+- Keep screen active while tracking
+- Run on Raspberry Pi for 24/7 tracking
+- Use Telegram groups for shared tracking
+- Add HTTPS before public deployment
 
 ---
 
 ## 📦 Dependencies
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| Flask | 3.1.1 | Web server |
-| flask-cors | 5.0.1 | Allow browser cross-origin requests |
-| requests | 2.32.3 | Send HTTP requests to Telegram API |
+| Package | Purpose |
+|----------|---------|
+| Flask | Web server |
+| flask-cors | Cross-origin support |
+| requests | Telegram API |
+
+---
+
+## 🐞 Report Issues
+
+Found a bug or have an idea?
+
+- Issues: https://github.com/abhishek-pss/speednow/issues
+
+---
+
+## ⭐ Support the Project
+
+If you like SpeedNow:
+
+- ⭐ Star the repository
+- 🐞 Report bugs
+- 💡 Suggest features
+- 🔄 Share with others
+
+Repository:
+
+https://github.com/abhishek-pss/speednow
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome.
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Open a Pull Request
 
 ---
 
 ## 📄 License
 
-This project is licensed under the **MIT License** — feel free to use, modify, and distribute.
+This project is licensed under the MIT License.
 
 ---
 
 <div align="center">
 
-Made with ❤️ — Built with Python, Flask, and vanilla Canvas API
+Made with ❤️ using Python, Flask, JavaScript and GPS Technology
+
+### SpeedNow
 
 </div>
